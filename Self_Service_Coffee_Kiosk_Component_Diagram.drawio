@@ -1,0 +1,145 @@
+<mxfile host="app.diagrams.net" modified="2026-11-14T09:00:00.000Z" agent="Mozilla/5.0" version="21.6.5" type="device">
+  <diagram id="kiosk-arch" name="Coffee Kiosk Component Diagram">
+    <mxGraphModel dx="1422" dy="894" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="950" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title-banner" value="&lt;b style=&quot;font-size: 16px;&quot;&gt;Self-Service Coffee Kiosk System — UML Component Diagram&lt;/b&gt;&lt;br&gt;Architectural Pattern: 3-Tier Layered Architecture (Presentation, Business, Data)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=none;fontColor=#ffffff;align=left;spacingLeft=20;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Presentation Layer Package/Frame -->
+        <mxCell id="layer-presentation" value="«layer» Presentation Layer" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;dashed=1;fontColor=#334155;fontStyle=1;startSize=26;" vertex="1" parent="1">
+          <mxGeometry x="30" y="100" width="1120" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- Touchscreen Peripheral -->
+        <mxCell id="touchscreen" value="&lt;b&gt;Touchscreen Display&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px; color: #64748b;&quot;&gt;«hardware peripheral»&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#0284c7;fontColor=#0369a1;" vertex="1" parent="layer-presentation">
+          <mxGeometry x="30" y="50" width="170" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- User Interface Component -->
+        <mxCell id="comp-ui" value="«component»&lt;br&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;User Interface Component&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align: left; font-size: 11px;&quot;&gt;+ CoffeeSelectionScreen (Espresso, Americano, Latte)&lt;br&gt;+ SizeSelectionScreen (Small, Large)&lt;br&gt;+ PaymentPrompt &amp;amp; OrderReceiptView&lt;/div&gt;" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=2;fontColor=#1e3a8a;" vertex="1" parent="layer-presentation">
+          <mxGeometry x="320" y="40" width="380" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-ui-icon" value="" style="shape=component;jettyWidth=8;jettyHeight=4;fillColor=#eff6ff;strokeColor=#2563eb;" vertex="1" parent="comp-ui">
+          <mxGeometry x="1" width="20" height="20" relative="1" as="geometry">
+            <mxPoint x="-26" y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge Touchscreen -> UI -->
+        <mxCell id="edge-touch" value="touch events" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;fontColor=#64748b;fontSize=10;" edge="1" parent="layer-presentation" source="touchscreen" target="comp-ui">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Business Layer Package/Frame -->
+        <mxCell id="layer-business" value="«layer» Business Layer" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;dashed=1;fontColor=#334155;fontStyle=1;startSize=26;" vertex="1" parent="1">
+          <mxGeometry x="30" y="300" width="1120" height="370" as="geometry" />
+        </mxCell>
+
+        <!-- Order Manager Component -->
+        <mxCell id="comp-order" value="«component»&lt;br&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Order Manager Component&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align: left; font-size: 11px;&quot;&gt;+ calculateTotal(coffeeType, size): Decimal&lt;br&gt;+ validateOrder(orderData): Boolean&lt;br&gt;+ processOrderWorkflow(orderId): Status&lt;br&gt;+ triggerReceiptGeneration(orderSummary)&lt;/div&gt;" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#059669;strokeWidth=2;fontColor=#065f46;" vertex="1" parent="layer-business">
+          <mxGeometry x="320" y="40" width="380" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-order-icon" value="" style="shape=component;jettyWidth=8;jettyHeight=4;fillColor=#ecfdf5;strokeColor=#059669;" vertex="1" parent="comp-order">
+          <mxGeometry x="1" width="20" height="20" relative="1" as="geometry">
+            <mxPoint x="-26" y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Payment Service Component -->
+        <mxCell id="comp-payment" value="«component»&lt;br&gt;&lt;b style=&quot;font-size: 13px;&quot;&gt;Payment Service Component&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align: left; font-size: 10.5px;&quot;&gt;+ verifyCardCredentials()&lt;br&gt;+ authorizeTransaction(amount)&lt;br&gt;+ generateAuthToken(): String&lt;/div&gt;" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7c3aed;strokeWidth=2;fontColor=#5b21b6;" vertex="1" parent="layer-business">
+          <mxGeometry x="30" y="190" width="270" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-pay-icon" value="" style="shape=component;jettyWidth=8;jettyHeight=4;fillColor=#f5f3ff;strokeColor=#7c3aed;" vertex="1" parent="comp-payment">
+          <mxGeometry x="1" width="20" height="20" relative="1" as="geometry">
+            <mxPoint x="-26" y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Receipt Printer Component -->
+        <mxCell id="comp-printer" value="«component»&lt;br&gt;&lt;b style=&quot;font-size: 13px;&quot;&gt;Receipt Printer Component&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align: left; font-size: 10.5px;&quot;&gt;+ formatReceipt(orderDetails)&lt;br&gt;+ sendPrintCommand(escPosData)&lt;br&gt;+ getHardwareStatus(): Status&lt;/div&gt;" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=2;fontColor=#92400e;" vertex="1" parent="layer-business">
+          <mxGeometry x="720" y="190" width="270" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-print-icon" value="" style="shape=component;jettyWidth=8;jettyHeight=4;fillColor=#fffbeb;strokeColor=#d97706;" vertex="1" parent="comp-printer">
+          <mxGeometry x="1" width="20" height="20" relative="1" as="geometry">
+            <mxPoint x="-26" y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Card Reader Peripheral -->
+        <mxCell id="card-reader" value="&lt;b&gt;Card Reader Terminal &amp;amp; Gateway&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9.5px; color: #7e22ce;&quot;&gt;«hardware peripheral &amp;amp; bank acquirer»&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#faf5ff;strokeColor=#a855f7;fontColor=#6b21a8;" vertex="1" parent="layer-business">
+          <mxGeometry x="30" y="315" width="270" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Thermal Printer Peripheral -->
+        <mxCell id="printer-device" value="&lt;b&gt;Thermal Receipt Printer Hardware&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9.5px; color: #b45309;&quot;&gt;«hardware peripheral (USB / ESC-POS)»&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#f59e0b;fontColor=#92400e;" vertex="1" parent="layer-business">
+          <mxGeometry x="720" y="315" width="270" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Data Layer Package/Frame -->
+        <mxCell id="layer-data" value="«layer» Data Layer" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;dashed=1;fontColor=#334155;fontStyle=1;startSize=26;" vertex="1" parent="1">
+          <mxGeometry x="30" y="690" width="1120" height="220" as="geometry" />
+        </mxCell>
+
+        <!-- Database Component -->
+        <mxCell id="comp-db" value="«component»&lt;br&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Database Component&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align: left; font-size: 11px;&quot;&gt;+ Menu Catalog (3 Coffee Types: Espresso, Americano, Latte)&lt;br&gt;+ Pricing Rules (2 Sizes: Small, Large)&lt;br&gt;+ Order Transaction Store (Audit Log &amp;amp; Digital Receipts)&lt;/div&gt;" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#475569;strokeWidth=2;fontColor=#1e293b;" vertex="1" parent="layer-data">
+          <mxGeometry x="320" y="45" width="380" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-db-icon" value="" style="shape=component;jettyWidth=8;jettyHeight=4;fillColor=#f1f5f9;strokeColor=#475569;" vertex="1" parent="comp-db">
+          <mxGeometry x="1" width="20" height="20" relative="1" as="geometry">
+            <mxPoint x="-26" y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Legend Card -->
+        <mxCell id="legend-box" value="&lt;b&gt;UML 2.0 Notation Legend:&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align: left; font-size: 10px; color: #334155;&quot;&gt;● &lt;b&gt;Provided Interface&lt;/b&gt; (Ball / Lollipop)&lt;br&gt;⊂ &lt;b&gt;Required Interface&lt;/b&gt; (Socket)&lt;br&gt;--► &lt;b&gt;«use» Dependency / Data flow&lt;/b&gt;&lt;br&gt;«component» &lt;b&gt;UML Modular Unit&lt;/b&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#0f172a;align=left;spacing=8;" vertex="1" parent="layer-data">
+          <mxGeometry x="30" y="45" width="250" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Summary Card -->
+        <mxCell id="summary-box" value="&lt;b&gt;Architectural Summary:&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align: left; font-size: 10px; color: #334155;&quot;&gt;• &lt;b&gt;Pattern:&lt;/b&gt; 3-Tier Layered Architecture&lt;br&gt;• &lt;b&gt;5 Components:&lt;/b&gt; UI, Order, Pay, Print, DB&lt;br&gt;• &lt;b&gt;4 Key Interfaces:&lt;/b&gt; Order, Pay, Receipt, DB&lt;br&gt;• Isolated Peripherals &amp;amp; Local Caching&lt;br&gt;&lt;font color=&quot;#059669&quot;&gt;&lt;b&gt;✓ Strictly UML 2.0 Compliant&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#0f172a;align=left;spacing=8;" vertex="1" parent="layer-data">
+          <mxGeometry x="750" y="45" width="250" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTORS WITH INTERFACES -->
+
+        <!-- 1. Order Interface between UI and Order Manager -->
+        <mxCell id="edge-order" value="&lt;b&gt;Order Interface&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px; color: #64748b;&quot;&gt;IOrderPlacement (Internal API)&lt;/font&gt;" style="endArrow=oval;startArrow=halfCircle;endFill=1;startFill=0;endSize=10;startSize=12;html=1;rounded=0;strokeWidth=2;strokeColor=#059669;fontColor=#0f172a;fontSize=10;" edge="1" parent="1" source="comp-ui" target="comp-order">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="540" y="250" as="sourcePoint" />
+            <mxPoint x="540" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 2. Payment Interface between Order Manager and Payment Service -->
+        <mxCell id="edge-pay" value="&lt;b&gt;Payment Interface&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px; color: #64748b;&quot;&gt;IPaymentService (PCI API)&lt;/font&gt;" style="endArrow=oval;startArrow=halfCircle;endFill=1;startFill=0;endSize=10;startSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#7c3aed;fontColor=#0f172a;fontSize=10;" edge="1" parent="1" source="comp-order" target="comp-payment">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="400" y="460" as="sourcePoint" />
+            <mxPoint x="200" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 3. Receipt Interface between Order Manager and Receipt Printer -->
+        <mxCell id="edge-receipt" value="&lt;b&gt;Receipt Interface&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px; color: #64748b;&quot;&gt;IReceiptPrinter (Driver API)&lt;/font&gt;" style="endArrow=oval;startArrow=halfCircle;endFill=1;startFill=0;endSize=10;startSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#d97706;fontColor=#0f172a;fontSize=10;" edge="1" parent="1" source="comp-order" target="comp-printer">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="680" y="460" as="sourcePoint" />
+            <mxPoint x="880" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 4. Database Interface between Order Manager and Database Component -->
+        <mxCell id="edge-db" value="&lt;b&gt;Database Interface&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 9px; color: #64748b;&quot;&gt;IDataAccess (SQL / DAO)&lt;/font&gt;" style="endArrow=oval;startArrow=halfCircle;endFill=1;startFill=0;endSize=10;startSize=12;html=1;rounded=0;strokeWidth=2;strokeColor=#475569;fontColor=#0f172a;fontSize=10;" edge="1" parent="1" source="comp-order" target="comp-db">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="540" y="470" as="sourcePoint" />
+            <mxPoint x="540" y="730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
